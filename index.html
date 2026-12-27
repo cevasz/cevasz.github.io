@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Sebastián Rincón, desarrollador de C#/.NET y SQL Server</title>
+<meta name="description" content="Portafolio de Juan Sebastián Rincón: migración de sistemas a .NET y SQL Server, y aplicaciones Android que funcionan sin conexión.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juan Sebastián Rincón, desarrollador de C#/.NET y SQL Server">
+<meta property="og:description" content="Migración de sistemas a .NET y SQL Server, aplicaciones Android y demostraciones interactivas.">
+<meta property="og:url" content="https://cevasz.github.io/">
+<meta property="og:image" content="https://cevasz.github.io/img/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@400;500;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="#inicio">JSR</a>
+  <nav>
+    <a href="#trabajo">Proyectos</a>
+    <a href="#trayectoria">Trayectoria</a>
+    <a href="#contacto">Contacto</a>
+    <a class="boton-cv" href="cv-juan-sebastian-rincon.pdf" download>CV en PDF</a>
+  </nav>
+</header>
+
+<main id="inicio">
+
+<section class="portada">
+  <p class="antetitulo">Desarrollador de software junior · Tunja, Colombia</p>
+  <h1>Juan Sebastián<br>Rincón</h1>
+  <p class="lema">Desarrollo backend con .NET y SQL Server, y aplicaciones para Android.</p>
+  <p class="resumen">Trabajo en la modernización de sistemas de gestión pública y estudio Ingeniería de Sistemas en la Universidad Santo Tomás. Esta página reúne mi experiencia laboral y mis proyectos, con demostraciones interactivas de datos ficticios.</p>
+  <div class="acciones">
+    <a class="boton lleno" href="#trabajo">Ver proyectos</a>
+    <a class="boton" href="https://github.com/cevasz" rel="noopener">GitHub</a>
+  </div>
+  <ol class="indice">
+    <li><a href="#facturacion">Migración de facturación</a></li>
+    <li><a href="#catedra">Cátedra y Kairós</a></li>
+    <li><a href="#kivo">Kivo</a></li>
+    <li><a href="#neurocolony">NeuroColony</a></li>
+    <li><a href="#taller">Taller Automotriz</a></li>
+    <li><a href="#editor">Editor de PDF</a></li>
+    <li><a href="#otros">Más proyectos</a></li>
+  </ol>
+</section>
+
+<div id="trabajo"></div>
+
+<!-- Facturación -->
+<section class="caso caso-ancho" id="facturacion">
+  <div class="caso-texto">
+    <p class="numero">Experiencia laboral · .NET 8 · SQL Server</p>
+    <h2>Migración de un sistema de facturación</h2>
+    <p class="entradilla">Módulo de arrendamientos de un sistema de gestión pública: contratos, facturación mensual, recaudo, acuerdos de pago e informes de cartera.</p>
+    <dl class="ficha">
+      <dt>Contexto</dt>
+      <dd>El proceso funcionaba en una aplicación de Microsoft Access con reglas en VBA. Debía integrarse al sistema web de la organización sin alterar el cálculo de los cobros.</dd>
+      <dt>Responsabilidad</dt>
+      <dd>Analicé el código original, documenté sus reglas y las llevé a una API en .NET 8 con Dapper y SQL Server. También desarrollé la interfaz en ASP.NET MVC con los patrones del equipo.</dd>
+      <dt>Validación</dt>
+      <dd>Ejecuté el mismo periodo en ambos sistemas y comparé cada factura, valor por valor. El periodo comparado coincidió por completo.</dd>
+      <dt>Confidencialidad</dt>
+      <dd>El código, el cliente y las cifras son privados. La demostración es una recreación escrita para este portafolio, con datos ficticios.</dd>
+    </dl>
+  </div>
+
+  <div class="caso-bloque">
+    <h3>Arquitectura</h3>
+    <ol class="capas">
+      <li><b>Interfaz</b><span>ASP.NET MVC</span><small>Formularios, consultas y documentos imprimibles</small></li>
+      <li><b>Control de acceso</b><span>Filtro de la API</span><small>Permiso por función y pertenencia de cada registro</small></li>
+      <li><b>Servicios</b><span>C#</span><small>Reglas de negocio y mensajes de validación</small></li>
+      <li><b>Repositorios</b><span>Dapper</span><small>Consultas parametrizadas en una transacción</small></li>
+      <li><b>Base de datos</b><span>SQL Server</span><small>Cálculo masivo, restricciones e índices</small></li>
+    </ol>
+  </div>
+
+  <div class="caso-bloque">
+    <h3>Decisiones técnicas</h3>
+    <div class="decisiones">
+      <article><h4>Acceso denegado por defecto</h4><p>La API comprueba que cada identificador recibido pertenezca a la organización de la sesión. Un identificador nuevo que nadie registró se rechaza, de modo que un olvido no expone datos.</p></article>
+      <article><h4>Numeración sin duplicados</h4><p>El consecutivo se reserva con bloqueo dentro de la transacción. Dos usuarios que facturan a la vez no obtienen el mismo número.</p></article>
+      <article><h4>Cálculo en la base de datos</h4><p>La liquidación mensual se resuelve con operaciones por conjunto en SQL, en lugar de recorrer los contratos uno a uno desde la aplicación.</p></article>
+      <article><h4>Redondeos que cuadran</h4><p>Al dividir una deuda en cuotas, la diferencia de redondeo se asigna al último concepto. La suma de las partes siempre es igual al total.</p></article>
+      <article><h4>Reglas en dos niveles</h4><p>El servicio explica el error al usuario y un índice único lo impide en la base de datos, incluso si el cambio no pasa por la API.</p></article>
+      <article><h4>Migraciones repetibles</h4><p>Los cambios de esquema son scripts numerados que se pueden ejecutar más de una vez y se detienen si encuentran datos inconsistentes.</p></article>
+    </div>
+  </div>
+
+  <figure class="demo demo-web">
+    <div class="navegador">
+      <div class="navegador-barra"><i></i><i></i><i></i><span>demo.local/arrendamientos</span></div>
+      <div id="arr" class="arr"></div>
+    </div>
+    <figcaption>Demostración con datos ficticios. «Comparación» muestra cómo una regla de redondeo distinta altera el resultado; «Acuerdos» reparte una deuda en cuotas exactas.</figcaption>
+  </figure>
+</section>
+
+<!-- Cátedra y Kairós -->
+<section class="caso" id="catedra">
+  <div class="caso-texto">
+    <p class="numero">Flutter · Android</p>
+    <h2>Cátedra y Kairós</h2>
+    <p class="entradilla">Dos aplicaciones Android con una base común: Cátedra organiza el semestre universitario y Kairós, la rutina diaria.</p>
+    <dl class="ficha">
+      <dt>El problema</dt>
+      <dd>El horario se entrega en PDF, y cada estudiante lleva por su cuenta las faltas, las notas y el tiempo de desplazamiento.</dd>
+      <dt>Lo que hace</dt>
+      <dd>Importa el horario desde el PDF de la universidad y avisa a qué hora salir según la ruta. Ajusta la estimación con los trayectos registrados, lleva el conteo de faltas y calcula la nota necesaria para aprobar.</dd>
+      <dt>Decisiones</dt>
+      <dd>Funciona sin conexión ni cuenta, con Drift (SQLite). Los colores y textos se definen en un archivo JSON que genera código, y una prueba automática falla si una pantalla se aparta de él. Kairós reutiliza el esquema de datos de Cátedra.</dd>
+      <dt>Entrega</dt>
+      <dd>GitHub Actions ejecuta las pruebas, firma el APK y lo publica. La aplicación avisa cuando hay una versión nueva.</dd>
+    </dl>
+    <p class="pila">Flutter · Riverpod · Drift · geolocator · GitHub Actions</p>
+    <p class="enlaces"><a href="https://github.com/cevasz/Catedra">Código de Cátedra</a> <a href="https://github.com/cevasz/Kairos">Código de Kairós</a></p>
+  </div>
+  <figure class="demo demo-movil" data-galeria>
+    <div class="controles">
+      <div class="segmentos" role="group" aria-label="App">
+        <button aria-pressed="true" data-app="catedra">Cátedra</button>
+        <button aria-pressed="false" data-app="kairos">Kairós</button>
+      </div>
+      <div class="segmentos" role="group" aria-label="Tema">
+        <button aria-pressed="true" data-tema="oscuro">Oscuro</button>
+        <button aria-pressed="false" data-tema="claro">Claro</button>
+      </div>
+    </div>
+    <div class="telefono"><img alt="Pantalla Hoy de Cátedra" src="img/catedra-oscuro-hoy.webp" width="540" height="1170"></div>
+    <div class="segmentos pestanas" role="tablist" aria-label="Pantalla">
+      <button aria-pressed="true" data-vista="hoy">Hoy</button>
+      <button aria-pressed="false" data-vista="semana">Semana</button>
+      <button aria-pressed="false" data-vista="lista">Lista</button>
+      <button aria-pressed="false" data-vista="detalle">Detalle</button>
+    </div>
+    <figcaption>Capturas de las aplicaciones con datos de prueba aleatorios.</figcaption>
+  </figure>
+</section>
+
+<!-- Kivo -->
+<section class="caso" id="kivo">
+  <div class="caso-texto">
+    <p class="numero">Kotlin · Jetpack Compose</p>
+    <h2>Kivo</h2>
+    <p class="entradilla">Aplicación Android que construye un historial financiero a partir de las notificaciones bancarias, sin solicitar credenciales.</p>
+    <dl class="ficha">
+      <dt>El problema</dt>
+      <dd>Las aplicaciones de finanzas suelen pedir credenciales bancarias o el registro manual de cada gasto. En Colombia, las principales entidades ya notifican cada movimiento.</dd>
+      <dt>Lo que hace</dt>
+      <dd>Lee únicamente las notificaciones de las aplicaciones autorizadas. Un motor de reglas local extrae el monto y el comercio, y propone el movimiento para su confirmación.</dd>
+      <dt>Decisiones</dt>
+      <dd>Los datos se guardan en el teléfono, con Room. La sincronización con Supabase es opcional y está protegida con Row Level Security. El panel web en Next.js permite consultar y corregir.</dd>
+    </dl>
+    <p class="pila">Kotlin · Compose · Room · Supabase · Next.js</p>
+    <p class="enlaces"><a href="https://github.com/cevasz/Kivo">Código de Kivo</a></p>
+  </div>
+  <figure class="demo demo-movil">
+    <div class="telefono kivo" id="kivo-demo"></div>
+    <div class="controles centro"><button class="boton lleno" id="kivo-simular">Simular notificación</button></div>
+    <figcaption>Simulación del flujo en el navegador, con los colores y textos de la app. Las notificaciones son de ejemplo.</figcaption>
+  </figure>
+</section>
+
+<!-- NeuroColony -->
+<section class="caso" id="neurocolony">
+  <div class="caso-texto">
+    <p class="numero">Python · PyTorch · Stable-Baselines3</p>
+    <h2>NeuroColony-EC</h2>
+    <p class="entradilla">Simulación de una colonia de <i>E. coli</i> en la que cada bacteria aprende a buscar alimento. Proyecto académico de dos autores.</p>
+    <dl class="ficha">
+      <dt>El modelo</dt>
+      <dd>La decisión de nadar o girar (run and tumble) la toma una política entrenada con PPO. La señalización interna (CheY-P) la modela una Neural ODE con restricciones físicas, y una LSTM decide cuándo dividirse.</dd>
+      <dt>Alcance</dt>
+      <dd>El modelo no reproduce todavía el comportamiento biológico: la duración de los tramos de nado difiere de la distribución publicada. El repositorio documenta la medición y el trabajo pendiente.</dd>
+    </dl>
+    <p class="enlaces"><a href="https://github.com/cevasz/NeuroColony">Código de NeuroColony</a></p>
+  </div>
+  <figure class="demo demo-lienzo">
+    <canvas id="colonia" width="640" height="520" aria-label="Bacterias que nadan hacia una fuente de glucosa"></canvas>
+    <div class="controles centro">
+      <button class="boton" id="colonia-pausa">Pausar</button>
+      <span class="medidor">Glucosa media percibida <b id="colonia-glucosa">0,00</b></span>
+    </div>
+    <figcaption>Ilustración del comportamiento run and tumble en el navegador, no la red entrenada. Al pulsar el lienzo se desplaza la fuente de glucosa.</figcaption>
+  </figure>
+</section>
+
+<!-- Otros -->
+<section class="caso caso-ancho" id="taller">
+  <div class="caso-texto">
+    <p class="numero">Java · Spring Boot · PostgreSQL</p>
+    <h2>Taller Automotriz</h2>
+    <p class="entradilla">Aplicación web para gestionar vehículos, inventario y reparaciones. Proyecto académico.</p>
+    <dl class="ficha">
+      <dt>Backend</dt><dd>Permisos de administrador y mecánico con Spring Security, validación de datos y pruebas de servicios.</dd>
+      <dt>Interfaz</dt><dd>Edición de precio y stock desde el listado de repuestos. El prototipo visual explora un panel con indicadores y navegación lateral.</dd>
+    </dl>
+    <p><a class="boton" href="https://github.com/cevasz/Taller_Automotriz">Ver el repositorio</a></p>
+  </div>
+  <figure class="demo demo-web">
+    <details class="taller-vista" open>
+      <summary>Panel del prototipo</summary>
+      <img src="img/taller-panel.webp" loading="lazy" alt="Panel de Taller Automotriz con indicadores de inventario y reparaciones y navegación lateral">
+    </details>
+    <figcaption>Captura del prototipo de interfaz.</figcaption>
+  </figure>
+</section>
+
+<section class="caso caso-ancho" id="editor">
+  <div class="caso-texto">
+    <p class="numero">JavaScript · pdf-lib · PDF.js</p>
+    <h2>Editor de PDF</h2>
+    <p class="entradilla">Ordena páginas, une documentos y añade notas sin subir el archivo a ningún servidor.</p>
+    <dl class="ficha">
+      <dt>El problema</dt><dd>Los servicios habituales para unir PDF exigen subir el archivo a un servidor externo, aunque contenga datos personales.</dd>
+      <dt>Decisiones</dt><dd>El archivo se procesa en la memoria del navegador y se exporta como copia, sin modificar el original. Una versión de escritorio en Python y Qt permite además editar el texto existente.</dd>
+    </dl>
+    <p class="enlaces"><a class="boton" href="demos/editor-pdf/">Abrir el editor</a> <a href="https://github.com/cevasz/Editor_PDF">Código web</a> <a href="https://github.com/cevasz/Editor_PDF_Escritorio">Código de escritorio</a></p>
+  </div>
+  <figure class="demo demo-web">
+    <a href="demos/editor-pdf/"><img class="figura" src="img/editor-pdf.webp" loading="lazy" alt="Editor de PDF con las páginas a la izquierda y una nota sobre el documento"></a>
+    <figcaption>El editor es funcional. Hay un <a href="demos/editor-pdf/documento-de-prueba.pdf" download>PDF de prueba</a> para usarlo.</figcaption>
+  </figure>
+</section>
+
+<section class="otros" id="otros">
+  <h2>Más proyectos</h2>
+  <div class="tarjetas">
+    <article>
+      <h3><a href="https://github.com/cevasz/Gestion_Academica">Gestión Académica</a></h3>
+      <p>Matrícula, documentos, asistencia, notas y boletines en PDF para un colegio. Los permisos por rol se aplican en PostgreSQL. Proyecto académico.</p>
+      <p class="pila">React · Tailwind · Supabase · ReportLab</p>
+    </article>
+    <article>
+      <h3><a href="https://github.com/cevasz/Proyecto_Integrador">CMS multipaís</a></h3>
+      <p>Gestor de contenidos para una fundación con sedes en varios países: un portal público por país y roles aislados entre sí. Proyecto académico.</p>
+      <p class="pila">Node.js · Express · React · JWT</p>
+    </article>
+    <article>
+      <h3>Transporte asistencial <small>por encargo</small></h3>
+      <p>App web offline para la flota de ambulancias de una empresa de salud: vencimientos, soportes por vehículo y expedientes en PDF y ZIP.</p>
+      <p class="pila">JavaScript · IndexedDB · jsPDF</p>
+    </article>
+    <article>
+      <h3><a href="https://github.com/cevasz/Rendimiento-servidor">Rendimiento del servidor</a></h3>
+      <p>Herramienta que mide procesador, memoria, disco, red y contenedores durante un minuto y genera un reporte HTML con diagnóstico. Funciona en Linux y Windows.</p>
+      <p class="pila">Python · PowerShell · Docker</p>
+    </article>
+  </div>
+</section>
+
+<section class="trayectoria" id="trayectoria">
+  <h2>Trayectoria</h2>
+  <ol class="linea">
+    <li><span class="cuando">sep 2026 a hoy</span><div><b>Desarrollador junior, empresa de software para el sector público</b><p>Migración de módulos de Access a .NET 8, SQL Server y ASP.NET MVC. Referencias disponibles durante el proceso de selección.</p></div></li>
+    <li><span class="cuando">2026 a hoy</span><div><b>Ingeniería de Sistemas, Universidad Santo Tomás, Tunja</b><p>Quinto semestre.</p></div></li>
+    <li><span class="cuando">2022 a 2025</span><div><b>Desarrollador independiente</b><p>Desarrollo de software por encargo durante los periodos entre semestres.</p></div></li>
+    <li><span class="cuando">2022 a 2025</span><div><b>Ingeniería de Sistemas, Universidad de Boyacá, Tunja</b><p>Seis semestres antes del traslado.</p></div></li>
+  </ol>
+</section>
+
+<section class="contacto" id="contacto">
+  <h2>Contacto</h2>
+  <p>Disponible para cargos de desarrollo con .NET, SQL Server o Android, en un horario compatible con mis estudios.</p>
+  <div class="acciones">
+    <a class="boton lleno" href="mailto:sebasrincon0427@gmail.com">sebasrincon0427@gmail.com</a>
+    <a class="boton" href="https://github.com/cevasz" rel="noopener">GitHub</a>
+    <a class="boton" href="cv-juan-sebastian-rincon.pdf" download>CV en PDF</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">© 2026 Juan Sebastián Rincón</footer>
+
+<script src="demos.js"></script>
+</body>
+</html>

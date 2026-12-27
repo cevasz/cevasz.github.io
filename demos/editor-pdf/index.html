@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172733">
+  <title>Editor PDF local</title>
+  <script type="module" crossorigin src="./assets/index-BfoNuu1s.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dc2xv1fw.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="marca"><span aria-hidden="true">PDF</span><h1>Editor PDF</h1></div>
+    <div class="acciones-cabecera">
+      <button id="abrir" type="button">Abrir PDF</button>
+      <button id="agregar" type="button" disabled>Añadir PDF</button>
+      <button id="exportar" class="principal" type="button" disabled>Exportar PDF</button>
+    </div>
+    <input id="archivo" type="file" accept=".pdf,application/pdf" multiple hidden>
+  </header>
+
+  <main class="espacio">
+    <aside class="paginas" aria-labelledby="titulo-paginas">
+      <div class="encabezado-panel"><h2 id="titulo-paginas">Páginas</h2><span id="cantidad">0</span></div>
+      <ol id="miniaturas"></ol>
+    </aside>
+
+    <section class="visor" aria-label="Vista previa del PDF">
+      <div class="herramientas" id="herramientas" hidden>
+        <div class="grupo" role="group" aria-label="Historial">
+          <button id="deshacer" type="button" aria-label="Deshacer" title="Deshacer">↶</button>
+          <button id="rehacer" type="button" aria-label="Rehacer" title="Rehacer">↷</button>
+        </div>
+        <div class="grupo" role="group" aria-label="Página">
+          <button id="anterior" type="button" aria-label="Página anterior" title="Página anterior">‹</button>
+          <span id="posicion" aria-live="polite"></span>
+          <button id="siguiente" type="button" aria-label="Página siguiente" title="Página siguiente">›</button>
+        </div>
+        <div class="grupo" role="group" aria-label="Zoom">
+          <button id="alejar" type="button" aria-label="Alejar" title="Alejar">−</button>
+          <button id="ajustar" type="button" title="Ajustar al ancho">Ajustar</button>
+          <button id="acercar" type="button" aria-label="Acercar" title="Acercar">+</button>
+        </div>
+      </div>
+      <div id="lienzo" class="lienzo">
+        <div id="inicio" class="inicio">
+          <span class="icono-pdf" aria-hidden="true">PDF</span>
+          <h2>Abre un documento para empezar</h2>
+          <p>Arrastra un PDF aquí o selecciónalo desde tu equipo.</p>
+          <button id="elegir" class="principal" type="button">Elegir PDF</button>
+        </div>
+        <div id="hoja" class="hoja" hidden></div>
+      </div>
+    </section>
+
+    <aside class="edicion" aria-labelledby="titulo-edicion">
+      <div class="encabezado-panel"><h2 id="titulo-edicion">Edición</h2></div>
+      <div id="opciones" hidden>
+        <h3>Organizar página</h3>
+        <div class="rejilla-herramientas">
+          <button id="subir" type="button">↑ Subir</button>
+          <button id="bajar" type="button">↓ Bajar</button>
+          <button id="girar" type="button">↻ Girar</button>
+          <button id="quitar" class="peligro" type="button">Eliminar</button>
+        </div>
+        <h3>Anotar</h3>
+        <div class="rejilla-herramientas">
+          <button id="texto" aria-pressed="false" type="button">Texto</button>
+          <button id="resaltar" aria-pressed="false" type="button">Resaltar</button>
+        </div>
+        <div id="opciones-texto" hidden>
+          <label for="contenido">Texto de la nota</label>
+          <textarea id="contenido" rows="3" maxlength="300"></textarea>
+          <label for="tamano">Tamaño en puntos</label>
+          <input id="tamano" type="number" min="8" max="72" value="16">
+        </div>
+        <p id="instruccion" class="ayuda" hidden></p>
+        <ul id="anotaciones" aria-label="Anotaciones de la página"></ul>
+      </div>
+    </aside>
+  </main>
+  <footer id="estado" role="status">Los archivos se procesan en este navegador.</footer>
+</body>
+</html>
