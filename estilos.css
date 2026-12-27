@@ -62,7 +62,7 @@ h1 { font: 600 clamp(3rem, 11vw, 7.5rem)/.92 var(--serif); letter-spacing: -.03e
 .boton:hover { transform: translateY(-1px); }
 .boton.lleno { background: var(--tinta); color: var(--papel); }
 .indice { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); border-top: 1px solid var(--linea); }
-.indice a { display: block; padding: 1rem 1rem 1rem 0; color: var(--tinta); text-decoration: none; font: 600 1.05rem var(--serif); border-bottom: 1px solid var(--linea); }
+.indice a { display: block; height: 100%; padding: 1rem 1rem 1rem 0; color: var(--tinta); text-decoration: none; font: 600 1.05rem var(--serif); border-bottom: 1px solid var(--linea); }
 .indice a:hover { color: var(--barro); }
 .indice span { display: block; font: 500 .75rem var(--mono); color: var(--tinta-suave); margin-bottom: .2rem; }
 
@@ -74,7 +74,7 @@ h1 { font: 600 clamp(3rem, 11vw, 7.5rem)/.92 var(--serif); letter-spacing: -.03e
 .caso-ancho .ficha { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
 h2 { font: 600 clamp(2rem, 5vw, 3.2rem)/1.05 var(--serif); letter-spacing: -.02em; margin: 0 0 1rem; }
 .entradilla { font: 400 1.25rem/1.45 var(--serif); margin: 0 0 2rem; }
-.ficha { margin: 0; display: grid; gap: .3rem; }
+.ficha { margin: 0; display: grid; gap: .3rem; align-content: start; }
 .ficha dt { font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--barro); margin-top: 1rem; }
 .ficha dd { margin: 0; color: var(--tinta); }
 .pila { font: 400 .85rem var(--mono); color: var(--tinta-suave); margin: 1.6rem 0 .6rem; }
@@ -295,3 +295,11 @@ h2 { font: 600 clamp(2rem, 5vw, 3.2rem)/1.05 var(--serif); letter-spacing: -.02e
   .decisiones { grid-template-columns: 1fr; }
 }
 .arr-menu button { white-space: nowrap; }
+.arr td.num, .arr .celda-s, .arr .celda-p { white-space: nowrap; }
+@media (max-width: 560px) {
+  .arr-cuerpo { padding: .8rem .7rem 1rem; }
+  .arr td, .arr th { padding: .45rem .4rem; }
+  .arr td .celda-s, .arr .arr-estado { font-size: .7rem; }
+  .arr-tarjeta { padding: .6rem; }
+}
+@media (min-width: 700px) { .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

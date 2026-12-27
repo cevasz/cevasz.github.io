@@ -55,7 +55,14 @@ document.querySelectorAll('[data-galeria]').forEach((fig) => {
   const facturar = (m, a, estados) => locales.map((l) => {
     const r = Math.random();
     const estado = estados ? (r < .62 ? 'pagada' : r < .8 ? 'pendiente' : r < .92 ? 'mora' : r < .98 ? 'acuerdo' : 'anulada') : 'pendiente';
-    return { num: ++numero, local: l, mes: m, anio: a, valor: l.valor, estado, vence: `${a}-${String(m + 1).padStart(2, '0')}-${String(azar(10, 15))}`, dias: azar(3, 27), cuotas: [azar(1, 5), 6] };
+    const dias = azar(3, 27);
+    // El vencimiento concuerda con el estado: en mora ya pasó, pendiente aún no llega.
+    const v = new Date();
+    if (estados && estado === 'mora') v.setDate(v.getDate() - dias);
+    else if (estados && estado === 'pendiente') v.setDate(v.getDate() + dias);
+    else v.setFullYear(a, m, azar(10, 15));
+    const vence = `${v.getFullYear()}-${String(v.getMonth() + 1).padStart(2, '0')}-${String(v.getDate()).padStart(2, '0')}`;
+    return { num: ++numero, local: l, mes: m, anio: a, valor: l.valor, estado, vence, dias, cuotas: [azar(1, 5), 6] };
   });
   facturas.push(...facturar(mes, anio, true));
 
@@ -77,7 +84,7 @@ document.querySelectorAll('[data-galeria]').forEach((fig) => {
     else if (f.estado === 'mora') g = '<g class="rombo"><rect x="3.2" y="3.2" width="9.6" height="9.6" rx="1.5" transform="rotate(45 8 8)" fill="#b42323"/></g><path d="M8 5.2v3.4M8 10.6v.3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>';
     else if (f.estado === 'acuerdo') g = Array.from({ length: f.cuotas[1] }, (_, i) => { const a0 = i / 6 * 2 * Math.PI + .12, a1 = (i + 1) / 6 * 2 * Math.PI - .12; return `<path d="M${8 + 6 * Math.sin(a0)} ${8 - 6 * Math.cos(a0)} A6 6 0 0 1 ${8 + 6 * Math.sin(a1)} ${8 - 6 * Math.cos(a1)}" fill="none" stroke="${i < f.cuotas[0] ? '#0b6391' : '#0b639133'}" stroke-width="2.4"/>`; }).join('');
     else g = '<circle cx="8" cy="8" r="6.2" fill="none" stroke="#4a5866" stroke-width="1.6"/><path d="M3.8 12.2l8.4-8.4" stroke="#4a5866" stroke-width="1.6"/>';
-    const sub = f.estado === 'pendiente' ? ` · día ${f.dias}` : f.estado === 'acuerdo' ? ` · cuota ${f.cuotas[0]} de 6` : '';
+    const sub = f.estado === 'mora' && f.vence ? ` · ${f.dias} días` : f.estado === 'acuerdo' ? ` · cuota ${f.cuotas[0]} de 6` : '';
     return `<span class="arr-estado e-${f.estado}"><svg viewBox="0 0 16 16" aria-hidden="true">${g}</svg>${t}${sub}</span>`;
   };
 
@@ -271,7 +278,7 @@ document.querySelectorAll('[data-galeria]').forEach((fig) => {
   pantalla.append(
     h('div', { class: 'k-estado' }, h('span', {}, '9:41'), h('span', {}, '5G ▮▮▮')),
     h('div', { class: 'k-cab' }, h('h4', {}, 'Kivo'), h('p', {}, 'Tu dinero, en orden')),
-    h('div', { class: 'k-balance' }, h('span', {}, 'Balance neto'), bal, h('small', {}, 'Noviembre · todo confirmado')),
+    h('div', { class: 'k-balance' }, h('span', {}, 'Balance neto'), bal, h('small', {}, 'Movimientos confirmados del mes')),
     h('div', { class: 'k-seccion' }, 'Movimientos'),
     lista, notif);
   tel.append(pantalla);
@@ -320,10 +327,11 @@ document.querySelectorAll('[data-galeria]').forEach((fig) => {
   const bacterias = Array.from({ length: 90 }, () => ({ x: Math.random() * W * .4 + 10, y: Math.random() * H, a: Math.random() * 6.28, c: 0, gira: 0 }));
   const lectura = document.getElementById('colonia-glucosa');
   let corriendo = !quieto;
+  let pausado = quieto; // lo decide el usuario; salir de la vista no lo cambia
   let marco = 0;
   const pausa = document.getElementById('colonia-pausa');
   pausa.textContent = corriendo ? 'Pausar' : 'Reproducir';
-  pausa.addEventListener('click', () => { corriendo = !corriendo; pausa.textContent = corriendo ? 'Pausar' : 'Reproducir'; if (corriendo) requestAnimationFrame(paso); });
+  pausa.addEventListener('click', () => { corriendo = !corriendo; pausado = !corriendo; pausa.textContent = corriendo ? 'Pausar' : 'Reproducir'; if (corriendo) requestAnimationFrame(paso); });
   cv.addEventListener('pointerdown', (e) => { const r = cv.getBoundingClientRect(); fuente = { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; if (!corriendo) dibuja(); });
   function dibuja() {
     const g = ctx.createRadialGradient(fuente.x, fuente.y, 0, fuente.x, fuente.y, 260);
@@ -362,5 +370,5 @@ document.querySelectorAll('[data-galeria]').forEach((fig) => {
   ctx.fillStyle = '#0f1512'; ctx.fillRect(0, 0, W, H);
   dibuja();
   // Solo anima cuando se ve.
-  new IntersectionObserver(([e]) => { if (!quieto) { const antes = corriendo; corriendo = e.isIntersecting; pausa.textContent = corriendo ? 'Pausar' : 'Reproducir'; if (corriendo && !antes) requestAnimationFrame(paso); } }).observe(cv);
+  new IntersectionObserver(([e]) => { if (!pausado) { const antes = corriendo; corriendo = e.isIntersecting; if (corriendo && !antes) requestAnimationFrame(paso); } }).observe(cv);
 })();

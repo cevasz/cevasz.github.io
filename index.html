@@ -56,7 +56,7 @@
 <section class="caso caso-ancho" id="facturacion">
   <div class="caso-texto">
     <p class="numero">Experiencia laboral · .NET 8 · SQL Server</p>
-    <h2>Migración de un sistema de facturación</h2>
+    <h2>Migración de un módulo de facturación</h2>
     <p class="entradilla">Módulo de arrendamientos de un sistema de gestión pública: contratos, facturación mensual, recaudo, acuerdos de pago e informes de cartera.</p>
     <dl class="ficha">
       <dt>Contexto</dt>
@@ -64,7 +64,7 @@
       <dt>Responsabilidad</dt>
       <dd>Analicé el código original, documenté sus reglas y las llevé a una API en .NET 8 con Dapper y SQL Server. También desarrollé la interfaz en ASP.NET MVC con los patrones del equipo.</dd>
       <dt>Validación</dt>
-      <dd>Ejecuté el mismo periodo en ambos sistemas y comparé cada factura, valor por valor. El periodo comparado coincidió por completo.</dd>
+      <dd>Comparé los datos migrados con los de origen mediante diferencias de conjuntos en SQL y volví a liquidar tres periodos ya facturados. El resultado final no tuvo diferencias. Los defectos del sistema anterior que encontré, como rangos numéricos comparados como texto, se corrigieron y quedaron documentados.</dd>
       <dt>Confidencialidad</dt>
       <dd>El código, el cliente y las cifras son privados. La demostración es una recreación escrita para este portafolio, con datos ficticios.</dd>
     </dl>
@@ -84,9 +84,9 @@
   <div class="caso-bloque">
     <h3>Decisiones técnicas</h3>
     <div class="decisiones">
-      <article><h4>Acceso denegado por defecto</h4><p>La API comprueba que cada identificador recibido pertenezca a la organización de la sesión. Un identificador nuevo que nadie registró se rechaza, de modo que un olvido no expone datos.</p></article>
-      <article><h4>Numeración sin duplicados</h4><p>El consecutivo se reserva con bloqueo dentro de la transacción. Dos usuarios que facturan a la vez no obtienen el mismo número.</p></article>
-      <article><h4>Cálculo en la base de datos</h4><p>La liquidación mensual se resuelve con operaciones por conjunto en SQL, en lugar de recorrer los contratos uno a uno desde la aplicación.</p></article>
+      <article><h4>Acceso denegado por defecto</h4><p>La API comprueba que cada identificador recibido pertenezca a la organización de la sesión. Si un tipo de identificador no tiene una regla registrada, la petición se rechaza: un olvido del programador produce un error visible y no una fuga de datos.</p></article>
+      <article><h4>Numeración sin duplicados</h4><p>El consecutivo se reserva con bloqueo dentro de la transacción. Dos usuarios que facturan a la vez no obtienen el mismo número. El coste es que el segundo espera a que termine el primero.</p></article>
+      <article><h4>Cálculo en la base de datos</h4><p>La liquidación mensual se resuelve con operaciones por conjunto en SQL, en lugar de recorrer los contratos uno a uno desde la aplicación. A cambio, esas reglas solo se pueden probar contra una base de datos real.</p></article>
       <article><h4>Redondeos que cuadran</h4><p>Al dividir una deuda en cuotas, la diferencia de redondeo se asigna al último concepto. La suma de las partes siempre es igual al total.</p></article>
       <article><h4>Reglas en dos niveles</h4><p>El servicio explica el error al usuario y un índice único lo impide en la base de datos, incluso si el cambio no pasa por la API.</p></article>
       <article><h4>Migraciones repetibles</h4><p>Los cambios de esquema son scripts numerados que se pueden ejecutar más de una vez y se detienen si encuentran datos inconsistentes.</p></article>
@@ -258,7 +258,7 @@
 <section class="trayectoria" id="trayectoria">
   <h2>Trayectoria</h2>
   <ol class="linea">
-    <li><span class="cuando">sep 2026 a hoy</span><div><b>Desarrollador junior, empresa de software para el sector público</b><p>Migración de módulos de Access a .NET 8, SQL Server y ASP.NET MVC. Referencias disponibles durante el proceso de selección.</p></div></li>
+    <li><span class="cuando">sep 2026 a hoy</span><div><b>Desarrollador junior, empresa de software para el sector público</b><p>Migración de un módulo de Access a .NET 8, SQL Server y ASP.NET MVC. Referencias disponibles durante el proceso de selección.</p></div></li>
     <li><span class="cuando">2026 a hoy</span><div><b>Ingeniería de Sistemas, Universidad Santo Tomás, Tunja</b><p>Quinto semestre.</p></div></li>
     <li><span class="cuando">2022 a 2025</span><div><b>Desarrollador independiente</b><p>Desarrollo de software por encargo durante los periodos entre semestres.</p></div></li>
     <li><span class="cuando">2022 a 2025</span><div><b>Ingeniería de Sistemas, Universidad de Boyacá, Tunja</b><p>Seis semestres antes del traslado.</p></div></li>
