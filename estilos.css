@@ -218,7 +218,7 @@ h2 { font: 600 clamp(2rem, 5vw, 3.2rem)/1.05 var(--serif); letter-spacing: -.02e
 .arr-grupos span { font-size: .74rem; color: var(--a-suave); }
 @media (max-width: 760px) {
   .arr { grid-template-columns: 1fr; }
-  .arr-menu { flex-direction: row; overflow-x: auto; padding: .5rem; }
+  .arr-menu { flex-flow: row wrap; padding: .5rem; }
   .arr-menu .arr-logo { display: none; }
   .arr-resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .arr-detalle { grid-template-columns: 1fr; }
