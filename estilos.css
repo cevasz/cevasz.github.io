@@ -52,6 +52,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
 
 /* portada */
 .portada { padding: clamp(3rem, 10vw, 7rem) 0 4rem; }
+.retrato { float: right; width: clamp(200px, 25vw, 290px); margin: 0 0 1.5rem 2rem; border-radius: 14px; box-shadow: var(--sombra); }
+@media (max-width: 760px) { .retrato { float: none; width: 128px; margin: 0 0 1.5rem; } }
 .antetitulo, .numero { font: 500 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 1rem; }
 h1 { font: 600 clamp(3rem, 11vw, 7.5rem)/.92 var(--serif); letter-spacing: -.03em; margin: 0 0 1.6rem; font-variation-settings: "opsz" 144; }
 .lema { font: 400 clamp(1.3rem, 3vw, 1.9rem)/1.3 var(--serif); max-width: 30ch; margin: 0 0 1.2rem; color: var(--barro); font-style: italic; }
@@ -61,7 +63,7 @@ h1 { font: 600 clamp(3rem, 11vw, 7.5rem)/.92 var(--serif); letter-spacing: -.03e
   text-decoration: none; font: 600 .95rem var(--sans); background: transparent; cursor: pointer; transition: transform .15s, background .15s; }
 .boton:hover { transform: translateY(-1px); }
 .boton.lleno { background: var(--tinta); color: var(--papel); }
-.indice { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); border-top: 1px solid var(--linea); }
+.indice { clear: both; list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); border-top: 1px solid var(--linea); }
 .indice a { display: block; height: 100%; padding: 1rem 1rem 1rem 0; color: var(--tinta); text-decoration: none; font: 600 1.05rem var(--serif); border-bottom: 1px solid var(--linea); }
 .indice a:hover { color: var(--barro); }
 .indice span { display: block; font: 500 .75rem var(--mono); color: var(--tinta-suave); margin-bottom: .2rem; }
