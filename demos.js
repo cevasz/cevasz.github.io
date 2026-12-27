@@ -142,7 +142,7 @@ document.querySelectorAll('[data-galeria]').forEach((fig) => {
     [...new Set(facturas.map((f) => `${f.anio}-${f.mes}`))].forEach((p) => { const [a, m] = p.split('-').map(Number); const o = h('option', { value: p }, `${MESES[m]} ${a}`); if (p === periodo) o.selected = true; sel.append(o); });
     const buscar = h('input', { type: 'search', placeholder: 'Local, arrendatario o FAC', value: filtro, oninput: (e) => { filtro = e.target.value; llena(); } });
     const tbody = h('tbody');
-    const caja = h('div', { class: 'arr-tabla-caja' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Factura'), h('th', {}, 'Local'), h('th', { class: 'ocultar-movil' }, 'Arrendatario'), h('th', { class: 'num' }, 'Valor'), h('th', {}, 'Estado'))), tbody));
+    const caja = h('div', { class: 'arr-tabla-caja' }, h('table', { class: 'arr-facturas' }, h('thead', {}, h('tr', {}, h('th', {}, 'Factura'), h('th', {}, 'Local'), h('th', { class: 'ocultar-movil' }, 'Arrendatario'), h('th', { class: 'num' }, 'Valor'), h('th', {}, 'Estado'))), tbody));
     function llena() {
       const q = filtro.trim().toLowerCase();
       tbody.replaceChildren(...fs.filter((f) => !q || `fac ${f.num} ${f.local.codigo} ${f.local.nombre}`.toLowerCase().includes(q)).map((f) => {
